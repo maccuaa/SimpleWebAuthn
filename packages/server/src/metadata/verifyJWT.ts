@@ -33,6 +33,7 @@ export function verifyJWT(jwt: string, leafCert: Uint8Array_): Promise<boolean> 
       data,
       signature: signatureBytes,
       cosePublicKey: certCOSE,
+      shaHashOverride: COSEALG.RS256,
     });
   }
 
