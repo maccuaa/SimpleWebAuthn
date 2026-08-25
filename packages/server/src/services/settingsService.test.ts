@@ -37,3 +37,11 @@ Deno.test('should return empty array when certificate is not set', () => {
   assertEquals(Array.isArray(certs), true);
   assertEquals(certs.length, 0);
 });
+
+Deno.test('should include both GlobalSign roots for mds by default', () => {
+  const certs = SettingsService.getRootCertificates({ identifier: 'mds' });
+
+  // FIDO re-issued mds.fidoalliance.org's cert under GlobalSign Root R46 in August 2026; the
+  // older GlobalSign Root CA - R3 is kept alongside it in case older-signed blobs are ever seen.
+  assertEquals(certs.length, 2);
+});
